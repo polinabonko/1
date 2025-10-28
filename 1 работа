@@ -1,0 +1,25 @@
+# Получение данных от пользователя
+temperature = float(input("Введите температуру в градусах: "))
+is_rainy_input = input("Идут ли осадки? (да/нет): ").strip().lower()
+is_raining_heavily_input = input("Сильный ли дождь? (да/нет): ").strip().lower()
+
+# Преобразование строковых ответов в булевы переменные
+is_rainy = (is_rainy_input == "да")
+is_raining_heavily = (is_raining_heavily_input == "да")
+
+# Логика выбора одежды
+if temperature <= 0:
+    print("Пуховик")
+elif 20 < temperature < 30:
+    if is_rainy:
+        print("Футболку, шорты и дождевик")
+    else:
+        print("Футболку и шорты")
+else:
+    if is_rainy:
+        if is_raining_heavily:
+            print("Пальто, резиновые сапоги и зонт")
+        else:
+            print("Пальто и дождевик")
+    else:
+        print("Пальто")
